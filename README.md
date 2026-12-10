@@ -157,7 +157,7 @@ The site deploys to **Netlify** from `main`:
 - Every route is prerendered to `dist/<route>/index.html`, so no SPA catch-all redirect is needed.
 - When the custom domain goes live, update the canonical URL in `index.html`, the JSON-LD, `robots.txt`, the sitemap and the redirect in `netlify.toml`.
 
----
+## Content and assets
 
 ## 📬 Contact
 
@@ -166,7 +166,7 @@ The site deploys to **Netlify** from `main`:
 - **Calendly:** [Book a 30-minute call](https://calendly.com/aemmanueldelonie/30min)
 - **Location:** Rwanda 🇷🇼
 
----
+The contact form posts to the configured Google Apps Script endpoint in `src/app/components/Contact.jsx`. Update that endpoint there if the deployment changes.
 
 ## 📄 License
 

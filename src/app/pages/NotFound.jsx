@@ -1,4 +1,4 @@
-import { Link } from 'react-router';
+import { Link } from '../../next-router-compat.jsx';
 import { ArrowLeft } from 'lucide-react';
 import Nav from '../components/Nav.jsx';
 import Footer from '../components/Footer.jsx';

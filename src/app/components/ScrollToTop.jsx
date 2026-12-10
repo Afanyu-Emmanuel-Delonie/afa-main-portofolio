@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useLocation } from 'react-router';
+import { useLocation } from '../../next-router-compat.jsx';
 import { ArrowUp } from 'lucide-react';
 
 export default function ScrollToTop() {

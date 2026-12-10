@@ -4,10 +4,9 @@
   "version": "0.0.1",
   "type": "module",
   "scripts": {
-    "build": "vite build",
-    "postbuild": "node scripts/prerender.mjs",
-    "dev": "vite",
-    "test": "echo \"No tests defined\" && exit 0"
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",
@@ -53,42 +52,26 @@
     "lucide-react": "0.487.0",
     "motion": "12.23.24",
     "next-themes": "0.4.6",
-    "react": "18.3.1",
-    "react-day-picker": "8.10.1",
+    "react": "^19.2.3",
     "react-dnd": "16.0.1",
     "react-dnd-html5-backend": "16.0.1",
-    "react-dom": "18.3.1",
+    "react-dom": "^19.2.3",
     "react-hook-form": "7.55.0",
-    "react-popper": "2.3.0",
     "react-resizable-panels": "2.1.7",
     "react-responsive-masonry": "2.7.1",
-    "react-router": "7.13.0",
     "react-slick": "0.31.0",
     "recharts": "2.15.2",
     "sonner": "2.0.3",
     "tailwind-merge": "3.2.0",
     "tw-animate-css": "1.3.8",
-    "vaul": "1.1.2"
-  },
-  "optionalDependencies": {
-    "@rollup/rollup-linux-x64-gnu": "4.41.1",
-    "@tailwindcss/oxide-linux-x64-gnu": "4.1.12",
-    "lightningcss-linux-x64-gnu": "1.29.3"
+    "vaul": "1.1.2",
+    "next": "^16.3.6"
   },
   "devDependencies": {
-    "@tailwindcss/vite": "4.1.12",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
-    "@vitejs/plugin-react": "4.7.0",
-    "puppeteer": "^25.17.0",
     "sharp": "^0.34.5",
     "tailwindcss": "4.1.12",
-    "vite": "6.3.5",
-    "vite-plugin-image-optimizer": "^2.0.3"
-  },
-  "pnpm": {
-    "overrides": {
-      "vite": "6.3.5"
-    }
+    "@tailwindcss/postcss": "^4.1.12"
   }
 }

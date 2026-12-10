@@ -1,9 +1,13 @@
-import { createContext, useContext, useState } from 'react';
+import { createContext, useContext, useEffect, useState } from 'react';
 
 const LanguageContext = createContext();
 
 export function LanguageProvider({ children }) {
-  const [lang, setLang] = useState(() => localStorage.getItem('lang') || 'en');
+  const [lang, setLang] = useState('en');
+
+  useEffect(() => {
+    setLang(window.localStorage.getItem('lang') || 'en');
+  }, []);
 
   const toggle = () => {
     const next = lang === 'en' ? 'fr' : 'en';

@@ -1,4 +1,4 @@
-import { useParams, Link, useNavigate } from 'react-router';
+import { Link, useNavigate } from '../../next-router-compat.jsx';
 import { ArrowLeft, ExternalLink, Github, ArrowRight, ImageOff, Layers, Smartphone, LayoutDashboard } from 'lucide-react';
 import { projects } from '../../data/projects.js';
 import networkingImg from '../../assets/afa-3.png';
@@ -20,8 +20,7 @@ const galleryIcon = (category) => {
   return <Layers className="w-4 h-4" />;
 };
 
-export default function ProjectDetailPage() {
-  const { id } = useParams();
+export default function ProjectDetailPage({ id }) {
   const navigate = useNavigate();
   const project = projects.find((p) => p.id === id);
 
@@ -96,18 +95,31 @@ export default function ProjectDetailPage() {
         </div>
 
         {/* Stack tags */}
-        <div className="flex flex-wrap gap-2 mb-16">
+        <div className="flex flex-wrap gap-2 mb-12">
           {stack.map((s) => (
             <span key={s} className="px-3 py-1 body-sm bg-zinc-800 text-zinc-300 rounded-md">{s}</span>
           ))}
         </div>
 
         {/* ── The Problem ── */}
-        <div className="mb-16">
+        <div className="mb-12">
           <p className="label-xs text-brand mb-3">The Problem</p>
           <div className="card-dark p-8 border-l-4 border-[#F59E0B]/60">
             <p className="body-lg text-zinc-300 leading-relaxed">{problem}</p>
           </div>
+        </div>
+
+        {/* ── Overview & Solution ── */}
+        <div className="grid sm:grid-cols-2 gap-6 mb-16">
+          {[
+            { label: 'Overview', body: overview },
+            { label: 'The Solution', body: solution },
+          ].map(({ label, body }) => (
+            <div key={label} className="card-dark p-6">
+              <h3 className="label-xs text-brand mb-3">{label}</h3>
+              <p className="body-sm text-zinc-300">{body}</p>
+            </div>
+          ))}
         </div>
 
         {/* ── Gallery ── */}
@@ -150,19 +162,6 @@ export default function ProjectDetailPage() {
             </div>
           </div>
         )}
-
-        {/* ── Overview & Solution ── */}
-        <div className="grid sm:grid-cols-2 gap-6">
-          {[
-            { label: 'Overview', body: overview },
-            { label: 'The Solution', body: solution },
-          ].map(({ label, body }) => (
-            <div key={label} className="card-dark p-6">
-              <h3 className="label-xs text-brand mb-3">{label}</h3>
-              <p className="body-sm text-zinc-300">{body}</p>
-            </div>
-          ))}
-        </div>
 
       </div>
 
@@ -208,7 +207,7 @@ export default function ProjectDetailPage() {
       {/* CTA */}
       <section className="relative border-t border-zinc-800 overflow-hidden bg-[#18181B]">
         <div className="absolute inset-y-0 right-0 w-full md:w-2/3 lg:w-2/3">
-          <img src={networkingImg} alt="" width={900} height={600} loading="lazy" decoding="async" aria-hidden="true"
+        <img src={networkingImg.src} alt="" width={900} height={600} loading="lazy" decoding="async" aria-hidden="true"
             className="w-full h-full object-cover object-right opacity-30 scale-x-[-1]" />
           <div className="absolute inset-0 bg-gradient-to-r from-[#18181B] via-[#18181B]/80 to-transparent" />
           <div className="absolute inset-0 bg-gradient-to-b from-[#18181B] via-transparent to-[#18181B]" />

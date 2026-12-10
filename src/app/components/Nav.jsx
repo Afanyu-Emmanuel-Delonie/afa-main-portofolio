@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Link, useLocation } from 'react-router';
+import { Link, useLocation } from '../../next-router-compat.jsx';
 import { Menu, X } from 'lucide-react';
 import { useLang } from '../../context/LanguageContext.jsx';
 import { t } from '../../data/translations.js';
