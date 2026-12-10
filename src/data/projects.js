@@ -33,7 +33,7 @@ export const projects = [
       problem: 'Luxury leather ateliers managed complex multi-stage production across raw materials, artisans, QA, and sales — all on paper or disconnected spreadsheets, creating traceability gaps and stock miscounts.',
       solution: 'Built a unified platform with a staff artisan dashboard and a public store. Production moves through stages (Cutting → Stitching → Finishing → QA → Completed), QA-approved bags receive an OTP for digital activation, and only activated products can be listed in the public store.',
       outcome: 'Full traceability from raw material to delivered order, with automated costing, low-stock alerts, and a clean public catalog with order tracking.',
-      images: [imageUrl(zyraBanner), imageUrl(zyra2), imageUrl(zyra3), zyra4],
+      images: [imageUrl(zyraBanner), imageUrl(zyra2), imageUrl(zyra3), imageUrl(zyra4)],
       tools: ['React 19', 'Vite', 'Spring Boot', 'Spring Security', 'PostgreSQL', 'JWT', 'Docker', 'Nginx', 'Recharts', 'Lucide React'],
       sections: [
         { heading: 'Production Pipeline', body: 'Bags move through 5 stages with a full audit trail — each transition is logged with timestamp, notes, and the staff member who signed it off.' },
@@ -60,7 +60,7 @@ export const projects = [
       problem: 'Patients, doctors, and administrators had no unified digital system for tracking glucose readings, managing appointments, or handling emergencies — coordination happened through phone calls and paper records.',
       solution: 'Built a multi-role platform with dedicated dashboards for patients, doctors, and admins. Includes glucose tracking, health metrics, appointments, prescriptions, meal plans, real-time chat via WebSocket/STOMP, and SOS emergency escalation with admin acknowledgement.',
       outcome: 'A fully functional prototype demonstrating end-to-end diabetes care coordination, from patient self-monitoring to doctor review and emergency response.',
-      images: [imageUrl(diacareBanner), diacare2],
+      images: [imageUrl(diacareBanner), imageUrl(diacare2)],
       tools: ['React', 'Vite', 'Tailwind CSS', 'Spring Boot', 'Spring Security', 'WebSocket', 'STOMP', 'SockJS', 'PostgreSQL', 'JWT', 'Docker', 'Recharts'],
       sections: [
         { heading: 'Role-Based Dashboards', body: 'Patients track glucose and book appointments. Doctors review records and write prescriptions. Admins manage users, view reports, and handle emergency alerts.' },
@@ -87,7 +87,7 @@ export const projects = [
       problem: 'FAC Ltd had no digital presence to reach B2B buyers, outgrowers, or investors — and needed to communicate in three languages to serve their local and international audience.',
       solution: 'Built a fully trilingual site (English, French, Kinyarwanda) with browser language detection, a blog with category filters, animated sections, and SEO-optimised pages for each route.',
       outcome: 'A fast, accessible, multilingual corporate site deployed on Netlify with automatic deploys on push.',
-      images: [imageUrl(facBanner), imageUrl(fac2), imageUrl(fac3), fac4],
+      images: [imageUrl(facBanner), imageUrl(fac2), imageUrl(fac3), imageUrl(fac4)],
       tools: ['React 19', 'Vite', 'Tailwind CSS v4', 'React Router v7', 'Lucide React', 'Sharp', 'Netlify'],
       sections: [
         { heading: 'Internationalisation', body: 'All UI strings and blog post content live in a single translations file. Browser language is detected on first visit — FR and RW trigger a one-time confirmation prompt. Selection is persisted in localStorage.' },
@@ -114,7 +114,7 @@ export const projects = [
       problem: 'Farmers and cooperatives lacked a unified digital channel to manage cooperative operations, track produce, and reach end consumers directly.',
       solution: 'Designed a comprehensive UI/UX covering cooperative management tools, a farmer marketplace, and a consumer-facing store — all in one cohesive product.',
       outcome: 'A complete design prototype ready for development handoff, covering all three user roles with consistent design language.',
-      images: [imageUrl(muhinzi1), imageUrl(muhinzi2), imageUrl(muhinzi3), muhinzi4],
+      images: [imageUrl(muhinzi1), imageUrl(muhinzi2), imageUrl(muhinzi3), imageUrl(muhinzi4)],
       tools: ['Figma', 'Prototyping', 'User Research', 'Wireframing', 'Design Systems'],
       sections: [
         { heading: 'Cooperative Management', body: 'Tools for cooperative administrators to manage members, track contributions, and distribute payments.' },

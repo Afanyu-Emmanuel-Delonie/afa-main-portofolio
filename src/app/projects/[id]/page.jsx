@@ -1,13 +1,12 @@
 import { notFound } from 'next/navigation';
 import { ProjectSite } from '../../Site.jsx';
-import { projects } from '../../../data/projects.js';
+import { getProjects } from '../../../lib/projects.js';
 
-export function generateStaticParams() {
-  return projects.map(({ id }) => ({ id }));
-}
+export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({ params }) {
   const { id } = await params;
+  const projects = await getProjects();
   const project = projects.find((item) => item.id === id);
   if (!project) return { title: 'Project Not Found | Afanyu Emmanuel', robots: { index: false } };
   return {
@@ -20,6 +19,8 @@ export async function generateMetadata({ params }) {
 
 export default async function ProjectPage({ params }) {
   const { id } = await params;
-  if (!projects.some((project) => project.id === id)) notFound();
-  return <ProjectSite id={id} />;
+  const projects = await getProjects();
+  const project = projects.find((item) => item.id === id);
+  if (!project) notFound();
+  return <ProjectSite id={id} project={project} projects={projects} />;
 }

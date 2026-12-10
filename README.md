@@ -1,173 +1,87 @@
-<div align="center">
+# Afanyu Emmanuel - Portfolio & Service Site
 
-<img src="public/favicon.png" alt="Afanyu Emmanuel logo" width="72" />
+## What this app is
 
-# Afanyu Emmanuel — Portfolio
+This is Afanyu Emmanuel's public portfolio and freelance-services website. It introduces his software engineering and UI/UX work, explains the kinds of products and services he offers, and gives potential clients ways to explore projects and get in touch.
 
-**Software engineer & product-minded builder based in Rwanda.**
-Web apps, cross-platform mobile and analytics dashboards that balance business needs with scalable engineering.
+The site has two parts:
 
-[**🌐 Live site**](https://afanyu.netlify.app) · [**📅 Book a call**](https://calendly.com/aemmanueldelonie/30min) · [**📄 Download CV**](https://afanyu.netlify.app/cv.pdf) · [**✉️ Email**](mailto:aemmanueldelonie@gmail.com)
+- **Public portfolio:** visitors can learn about Afanyu, browse projects and case studies, review services and experience, and contact him.
+- **Private project CMS:** an administrator can sign in and update project content and images without editing source code. Published CMS changes are read by the public pages from Supabase.
 
-![React](https://img.shields.io/badge/React_18-20232A?logo=react&logoColor=61DAFB)
-![Vite](https://img.shields.io/badge/Vite_6-646CFF?logo=vite&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_v4-0F172A?logo=tailwindcss&logoColor=38BDF8)
-![React Router](https://img.shields.io/badge/React_Router_7-CA4245?logo=reactrouter&logoColor=white)
-![Netlify](https://img.shields.io/badge/Deployed_on_Netlify-00C7B7?logo=netlify&logoColor=white)
-[![CI](https://github.com/Afanyu-Emmanuel-Delonie/afa-main-portofolio/actions/workflows/node.js.yml/badge.svg)](https://github.com/Afanyu-Emmanuel-Delonie/afa-main-portofolio/actions/workflows/node.js.yml)
+## Public experience
 
-</div>
+The homepage brings the portfolio together as a single scrollable page. It includes an introduction, experience highlights, an about section, service cards, a technology overview, projects, work history, process, testimonials, contact options, FAQs, and a closing call to action.
 
----
+The site presents five digital service areas: web design and applications, mobile applications, SEO and Google Business Profile, UI/UX design, and e-commerce. Each service points visitors toward the contact section.
 
-## ✨ Overview
+Each project has a card on the homepage and can have its own case-study page. Case studies can include a description, technology stack, live and source-code links, overview, problem, solution, outcome, additional sections, tools, a banner, and a gallery. The site also has a separate About page and a custom not-found page.
 
-This is my personal portfolio and freelance service site. It's both a showcase of my work and a client-facing landing page — visitors can browse projects and case studies, see how I work, and reach me in one click via WhatsApp, email or Calendly.
+The public copy supports English and French. Contact options include email, WhatsApp, LinkedIn, GitHub, and a Calendly booking link. The contact form sends submissions through the configured Google Apps Script endpoint to Google Sheets.
 
-### Highlights
+## Project dashboard and CMS
 
-- **Bilingual (EN / FR)** — every section is translated, with a language switch powered by a lightweight React context.
-- **Prerendered for SEO** — each route is rendered to static HTML at build time, so search engines and AI crawlers see real content, not an empty SPA shell.
-- **Rich SEO setup** — per-page meta via a `useSEO` hook, Open Graph & Twitter cards, JSON-LD `Person` schema, sitemap, `robots.txt`, `llms.txt` and `humans.txt`.
-- **Project case studies** — every project has its own detail page (`/projects/:id`) driven by a single data file.
-- **Smooth, dependency-light animations** — custom `IntersectionObserver` scroll reveals plus Motion for richer transitions.
-- **Real 404 handling** — a proper not-found page served with a genuine 404 status.
-- **CI on every push** — GitHub Actions builds the site on Node 18, 20 and 22.
+The dashboard is for the site administrator. Supabase Auth handles sign-in, and a database allowlist plus Row Level Security restrict access to project editing. The CMS lets the administrator:
 
----
+- Create, edit, publish, unpublish, reorder, and delete projects.
+- Change project titles, URL slugs, descriptions, categories, technology lists, and external links.
+- Edit case-study copy and additional sections.
+- Upload project banners and gallery images to Supabase Storage, or enter image URLs.
 
-## 🧱 Tech Stack
+The public homepage, project pages, and sitemap read published projects from Supabase at request time. Drafts stay private. `src/data/projects.js` contains the existing portfolio entries for the one-time CMS import and serves as a fallback when Supabase is not configured.
 
-| Layer        | Technology                                           |
-| ------------ | ---------------------------------------------------- |
-| Framework    | React 18 (JSX)                                       |
-| Routing      | React Router 7                                       |
-| Build tool   | Vite 6 + custom prerender step                       |
-| Styling      | Tailwind CSS v4 (`@tailwindcss/vite`)                |
-| UI & icons   | Radix UI primitives, Lucide React                    |
-| Animation    | Motion + custom scroll-reveal hook                   |
-| i18n         | Custom `LanguageContext` (English & French)          |
-| Contact      | WhatsApp, email and Calendly                         |
-| Hosting / CI | Netlify · GitHub Actions                             |
+The Supabase schema and its access policies are in [`supabase/schema.sql`](supabase/schema.sql). The application uses only the Supabase URL and publishable key; privileged database credentials do not belong in browser code.
 
----
+## Routes
 
-## 🚀 Getting Started
+- `/` - portfolio homepage.
+- `/about` - biography, principles, experience, and research.
+- `/projects/[id]` - project case study.
+- `/login` - dashboard sign-in.
+- `/dashboard/projects` - project CMS for allowlisted administrators.
+- Unknown paths - custom not-found page.
 
-**Prerequisites:** Node.js 18+ and npm.
+## Technology
+
+- Next.js App Router and React 19.
+- Tailwind CSS v4 and Lucide React.
+- Supabase Auth, Postgres, and Storage for the CMS.
+- Google Apps Script and Google Sheets for contact-form submissions.
+- Netlify for deployment.
+
+## Run locally
+
+Requires Node.js 20.9 or newer and npm.
 
 ```bash
 git clone https://github.com/Afanyu-Emmanuel-Delonie/afa-main-portofolio.git
 cd afa-main-portofolio
 npm install
-npm run dev        # http://localhost:5173
+npm run dev
 ```
 
-| Script          | What it does                                                    |
-| --------------- | --------------------------------------------------------------- |
-| `npm run dev`   | Start the Vite dev server                                       |
-| `npm run build` | Production build, then prerender every route (`postbuild`)      |
-| `npm test`      | Placeholder — no tests yet                                      |
+Open `http://localhost:3000`.
 
----
+For a production build:
 
-## 🗺️ Routes
-
-| Path             | Page                                    |
-| ---------------- | --------------------------------------- |
-| `/`              | Home — all landing sections             |
-| `/about`         | Extended about page                     |
-| `/projects/:id`  | Project case study                      |
-| `*`              | 404 Not Found                           |
-
-The home page renders, in order: **Nav → Hero → Stats → About → Services → Tech Stack → Projects → Journey → How I Work → Testimonials → Contact → FAQ → CTA → Footer**.
-
----
-
-## 📁 Project Structure
-
-```
-afa-main-portofolio/
-├── .github/workflows/      # CI build on Node 18 / 20 / 22
-├── public/                 # cv.pdf, og-image, robots, llms.txt, manifest, _headers
-├── scripts/
-│   ├── prerender.mjs       # Renders each route to static HTML after build
-│   └── generate-og-image.mjs
-├── src/
-│   ├── app/
-│   │   ├── components/     # Page sections (Hero, Projects, Contact…) + ui/ primitives
-│   │   ├── pages/          # AboutPage, ProjectDetailPage, NotFound, Design pages
-│   │   └── App.jsx         # Routes + home layout
-│   ├── context/            # LanguageContext (EN/FR)
-│   ├── data/               # projects, design work, testimonials, translations
-│   ├── hooks/              # useSEO, useScrollReveal
-│   ├── assets/             # Images & project screenshots
-│   ├── index.css           # Tailwind v4 config, fonts, keyframes
-│   └── main.jsx
-├── index.html              # Base meta, Open Graph, JSON-LD
-├── netlify.toml            # Build config & redirects
-└── vite.config.js
+```bash
+npm run build
+npm start
 ```
 
----
+The project needs `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` for Supabase-backed CMS features. Apply `supabase/schema.sql`, create the administrator in Supabase Auth, and add that user's UUID to `public.dashboard_admins` before using the CMS. Set the same public environment variables in Netlify for the deployed site.
 
-## 🛠️ Customising Content
+## Project structure
 
-All content is data-driven — no component edits needed for day-to-day updates.
+- `src/app/` - public routes, dashboard routes, and shared UI.
+- `src/app/components/` - homepage sections.
+- `src/app/dashboard/projects/` - project CMS interface.
+- `src/data/projects.js` - starter portfolio project data and fallback.
+- `src/data/translations.js` - English and French interface copy.
+- `src/lib/` - project data mapping and Supabase clients.
+- `supabase/schema.sql` - database tables, storage bucket, and access policies.
+- `public/` - public downloads, favicon, robots rules, and other static assets.
 
-| To change…            | Edit                          |
-| --------------------- | ----------------------------- |
-| Projects & case studies | `src/data/projects.js`      |
-| Design work           | `src/data/design.js`          |
-| Testimonials          | `src/data/testimonials.js`    |
-| Any text (EN / FR)    | `src/data/translations.js`    |
-| CV                    | `public/cv.pdf`               |
-| Social preview image  | `public/og-image.png` (1200×630) |
+## SEO
 
-### Adding a project
-
-```js
-{
-  id: 'unique-slug',              // becomes /projects/unique-slug
-  title: 'Project Name',
-  desc: 'Short description shown on the card.',
-  stack: ['React', 'Django'],
-  live: 'https://…',
-  github: 'https://…',
-  color: 'from-blue-500/20 to-purple-500/20', // card banner gradient
-  caseStudy: {
-    overview: '…',
-    problem: '…',
-    solution: '…',
-    outcome: '…',
-    sections: [{ heading: 'Section Title', body: 'Section content.' }],
-  },
-}
-```
-
-The first three projects are featured on the home page; the rest appear under **View all projects**. Remember to add new routes to the sitemap so they're indexed.
-
----
-
-## 🌍 Deployment
-
-The site deploys to **Netlify** from `main`:
-
-- Build command: `npm run build` · Publish directory: `dist` · Node 20
-- Every route is prerendered to `dist/<route>/index.html`, so no SPA catch-all redirect is needed.
-- When the custom domain goes live, update the canonical URL in `index.html`, the JSON-LD, `robots.txt`, the sitemap and the redirect in `netlify.toml`.
-
-## Content and assets
-
-## 📬 Contact
-
-- **Website:** [afanyu.netlify.app](https://afanyu.netlify.app)
-- **Email:** [aemmanueldelonie@gmail.com](mailto:aemmanueldelonie@gmail.com)
-- **Calendly:** [Book a 30-minute call](https://calendly.com/aemmanueldelonie/30min)
-- **Location:** Rwanda 🇷🇼
-
-The contact form posts to the configured Google Apps Script endpoint in `src/app/components/Contact.jsx`. Update that endpoint there if the deployment changes.
-
-## 📄 License
-
-This is a personal project and is not open for redistribution. All content, images and copy © Afanyu Emmanuel. Third-party credits are listed in [`ATTRIBUTIONS.md`](ATTRIBUTIONS.md).
+Global metadata lives in `src/app/layout.jsx`; route-specific metadata is defined alongside routes. `public/robots.txt` lists crawler permissions, and `src/app/sitemap.js` builds the sitemap from the routes and currently published projects. Update the canonical site URL in these files if the production domain changes.

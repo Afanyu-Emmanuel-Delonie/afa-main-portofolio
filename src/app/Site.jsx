@@ -28,16 +28,16 @@ function PageLoader({ children }) {
   return children;
 }
 
-export function HomeSite() {
-  return <LanguageProvider><PageLoader><ScrollToTop /><header><Nav /><Hero /></header><main><Stats /><About /><Services /><Projects /><TechStack /><Journey /><HowIWork /><Testimonials /><Contact /><FAQ /><CTA /></main><footer><Footer /></footer></PageLoader></LanguageProvider>;
+export function HomeSite({ projects }) {
+  return <LanguageProvider><PageLoader><ScrollToTop /><header><Nav /><Hero /></header><main><Stats /><About /><Services /><Projects projects={projects} /><TechStack /><Journey /><HowIWork /><Testimonials /><Contact /><FAQ /><CTA /></main><footer><Footer /></footer></PageLoader></LanguageProvider>;
 }
 
 export function AboutSite() {
   return <LanguageProvider><PageLoader><ScrollToTop /><AboutPageContent /></PageLoader></LanguageProvider>;
 }
 
-export function ProjectSite({ id }) {
-  return <LanguageProvider><PageLoader><ScrollToTop /><ProjectDetailContent id={id} /></PageLoader></LanguageProvider>;
+export function ProjectSite({ id, project, projects }) {
+  return <LanguageProvider><PageLoader><ScrollToTop /><ProjectDetailContent id={id} project={project} projects={projects} /></PageLoader></LanguageProvider>;
 }
 
 export function NotFoundSite() {

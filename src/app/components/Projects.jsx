@@ -1,11 +1,10 @@
 import { Link } from '../../next-router-compat.jsx';
 import { ArrowRight } from 'lucide-react';
-import { projects } from '../../data/projects.js';
 import Reveal from './Reveal.jsx';
 import { useLang } from '../../context/LanguageContext.jsx';
 import { t } from '../../data/translations.js';
 
-export default function Projects() {
+export default function Projects({ projects = [] }) {
   const { lang } = useLang();
   const tx = t[lang].projects;
 

@@ -1,6 +1,5 @@
 import { Link, useNavigate } from '../../next-router-compat.jsx';
 import { ArrowLeft, ExternalLink, Github, ArrowRight, ImageOff, Layers, Smartphone, LayoutDashboard } from 'lucide-react';
-import { projects } from '../../data/projects.js';
 import networkingImg from '../../assets/afa-3.png';
 import Footer from '../components/Footer.jsx';
 import Nav from '../components/Nav.jsx';
@@ -20,9 +19,8 @@ const galleryIcon = (category) => {
   return <Layers className="w-4 h-4" />;
 };
 
-export default function ProjectDetailPage({ id }) {
+export default function ProjectDetailPage({ id, project, projects = [] }) {
   const navigate = useNavigate();
-  const project = projects.find((p) => p.id === id);
 
   useSEO({
     title: project ? `${project.title} | Afanyu Emmanuel` : 'Project | Afanyu Emmanuel',
@@ -49,7 +47,7 @@ export default function ProjectDetailPage({ id }) {
   // Similar projects: top ones first, then shuffled, exclude current, max 3
   const others = projects.filter((p) => p.id !== id);
   const top = others.filter((p) => p.top);
-  const rest = others.filter((p) => !p.top).sort(() => Math.random() - 0.5);
+  const rest = others.filter((p) => !p.top);
   const similar = [...top, ...rest].slice(0, 3);
 
   return (
@@ -123,6 +121,24 @@ export default function ProjectDetailPage({ id }) {
         </div>
 
         {/* ── Gallery ── */}
+        {caseStudy.outcome && (
+          <div className="mb-16 card-dark p-6 sm:p-8">
+            <p className="label-xs text-brand mb-3">The Outcome</p>
+            <p className="body-md text-zinc-300 leading-relaxed">{caseStudy.outcome}</p>
+          </div>
+        )}
+
+        {caseStudy.sections?.length > 0 && (
+          <div className="mb-16 space-y-5">
+            {caseStudy.sections.map((section, index) => (
+              <div key={`${section.heading}-${index}`} className="card-dark p-6 sm:p-8">
+                <h3 className="heading-sm text-white mb-3">{section.heading}</h3>
+                <p className="body-md text-zinc-400 leading-relaxed">{section.body}</p>
+              </div>
+            ))}
+          </div>
+        )}
+
         <div className="mb-16">
           <div className="inline-flex items-center gap-2 label-xs text-brand mb-4">
             {galleryIcon(category)}
