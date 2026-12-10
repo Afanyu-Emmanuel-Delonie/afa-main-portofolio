@@ -54,6 +54,8 @@ The Supabase schema and its access policies are in [`supabase/schema.sql`](supab
 Requires Node.js 20.9 or newer and npm.
 
 ```bash
+git clone https://github.com/Afanyu-Emmanuel-Delonie/afa-main-portofolio.git
+cd afa-main-portofolio
 npm install
 npm run dev
 ```
