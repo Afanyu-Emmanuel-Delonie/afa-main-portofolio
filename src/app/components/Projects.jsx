@@ -1,4 +1,4 @@
-import { Link } from 'react-router';
+import { Link } from '../../next-router-compat.jsx';
 import { ExternalLink, Github, ArrowRight, Figma } from 'lucide-react';
 import { featuredProjects } from '../../data/projects.js';
 import Reveal from './Reveal.jsx';

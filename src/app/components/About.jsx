@@ -1,5 +1,5 @@
 import { ArrowRight, Lightbulb, Palette, Focus, Rocket } from 'lucide-react';
-import { Link } from 'react-router';
+import { Link } from '../../next-router-compat.jsx';
 import aboutme from '../../assets/afa-2.png';
 import Reveal from './Reveal.jsx';
 import { useLang } from '../../context/LanguageContext.jsx';
@@ -24,7 +24,7 @@ export default function About() {
           <Reveal className="relative group order-2 lg:order-1">
             <div className="absolute -inset-4 bg-[#F59E0B]/10 rounded-2xl blur-2xl group-hover:bg-[#F59E0B]/20 transition-all duration-500" />
             <div className="relative overflow-hidden rounded-2xl border border-zinc-800 group-hover:border-[#F59E0B]/50 transition-all duration-500 aspect-[4/5]">
-              <img src={aboutme} alt="Afanyu Emmanuel" width={600} height={750} loading="lazy" decoding="async"
+              <img src={aboutme.src} alt="Afanyu Emmanuel" width={600} height={750} loading="lazy" decoding="async"
                 className="w-full h-full object-cover object-center grayscale group-hover:grayscale-0 transition-all duration-700 ease-out scale-x-[-1]" />
             </div>
             <div className="absolute -top-4 -left-4 px-4 py-2 bg-zinc-900 border border-zinc-700 rounded-xl shadow-xl">

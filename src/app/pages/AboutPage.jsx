@@ -1,4 +1,4 @@
-import { Link } from 'react-router';
+import { Link } from '../../next-router-compat.jsx';
 import { ArrowRight, Download, MapPin, Lightbulb, Users, Code2, Microscope } from 'lucide-react';
 import aboutMe from '../../assets/afa-2.png';
 import networkingImg from '../../assets/afa-3.png';
@@ -67,7 +67,7 @@ export default function AboutPage() {
             <div className="absolute -inset-4 bg-[#F59E0B]/10 rounded-2xl blur-2xl group-hover:bg-[#F59E0B]/20 transition-all duration-500" />
             <div className="relative overflow-hidden rounded-2xl border border-zinc-800 group-hover:border-[#F59E0B]/50 transition-all duration-500 aspect-[4/5]">
               <img
-                src={aboutMe}
+                src={aboutMe.src}
                 alt="Afanyu Emmanuel, software engineer and UI/UX designer in Kigali"
                 width={600} height={750}
                 loading="eager"
@@ -158,7 +158,7 @@ export default function AboutPage() {
       {/* ── CTA ── */}
       <section className="relative border-t border-zinc-800 overflow-hidden bg-[#18181B]">
         <div className="absolute inset-y-0 right-0 w-full md:w-2/3 lg:w-2/3">
-          <img src={networkingImg} alt="" width={900} height={600} loading="lazy" decoding="async" aria-hidden="true"
+          <img src={networkingImg.src} alt="" width={900} height={600} loading="lazy" decoding="async" aria-hidden="true"
             className="w-full h-full object-cover object-right opacity-30 scale-x-[-1]" />
           <div className="absolute inset-0 bg-gradient-to-r from-[#18181B] via-[#18181B]/80 to-transparent" />
           <div className="absolute inset-0 bg-gradient-to-b from-[#18181B] via-transparent to-[#18181B]" />

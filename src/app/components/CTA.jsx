@@ -11,7 +11,7 @@ export default function CTA() {
   return (
     <section className="relative bg-[#18181B] border-t border-zinc-800 overflow-hidden">
       <div className="absolute inset-y-0 right-0 w-full md:w-2/3 lg:w-2/3">
-        <img src={networkingImg} alt="" width={900} height={600} loading="lazy" decoding="async" aria-hidden="true"
+        <img src={networkingImg.src} alt="" width={900} height={600} loading="lazy" decoding="async" aria-hidden="true"
           className="w-full h-full object-cover object-right opacity-30 scale-x-[-1]" />
         <div className="absolute inset-0 bg-gradient-to-r from-[#18181B] via-[#18181B]/80 to-transparent" />
         <div className="absolute inset-0 bg-gradient-to-b from-[#18181B] via-transparent to-[#18181B]" />

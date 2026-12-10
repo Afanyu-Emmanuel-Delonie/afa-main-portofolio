@@ -1,4 +1,4 @@
-import { Link, useLocation } from 'react-router';
+import { Link, useLocation } from '../../next-router-compat.jsx';
 import { Github, Instagram, Linkedin } from 'lucide-react';
 import { useLang } from '../../context/LanguageContext.jsx';
 import { t } from '../../data/translations.js';

@@ -1,4 +1,4 @@
-import { useParams, Link, useNavigate } from 'react-router';
+import { useParams, Link, useNavigate } from '../../next-router-compat.jsx';
 import { ArrowLeft, ArrowRight, ImageOff, Figma, Palette, Lightbulb, Layers, TrendingUp } from 'lucide-react';
 import { designCaseStudies } from '../../data/design.js';
 import Footer from '../components/Footer.jsx';
