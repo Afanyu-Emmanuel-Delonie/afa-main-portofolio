@@ -1,8 +1,11 @@
-import { projects } from '../data/projects.js';
+import { getProjects } from '../lib/projects.js';
 
 const siteUrl = 'https://afanyu.netlify.app';
 
-export default function sitemap() {
+export const dynamic = 'force-dynamic';
+
+export default async function sitemap() {
+  const projects = await getProjects();
   const pages = [
     { path: '', changeFrequency: 'monthly', priority: 1 },
     { path: '/about', changeFrequency: 'yearly', priority: 0.8 },
