@@ -1,6 +1,6 @@
 import { Link } from '../../next-router-compat.jsx';
-import { ExternalLink, Github, ArrowRight, Figma } from 'lucide-react';
-import { featuredProjects } from '../../data/projects.js';
+import { ArrowRight } from 'lucide-react';
+import { projects } from '../../data/projects.js';
 import Reveal from './Reveal.jsx';
 import { useLang } from '../../context/LanguageContext.jsx';
 import { t } from '../../data/translations.js';
@@ -10,64 +10,33 @@ export default function Projects() {
   const tx = t[lang].projects;
 
   return (
-    <section id="projects" className="bg-zinc-950 border-t border-zinc-800">
+    <section id="projects" className="bg-[#18181B] border-t border-zinc-800">
       <div className="max-container padding-container section-padding">
         <Reveal className="text-center mb-16">
-          <h2 className="section-title mb-3">{tx.title} <span className="text-brand">{tx.titleSpan}</span></h2>
+          <h2 className="section-title mb-3">{tx.title}<br /><span className="text-brand">{tx.titleSpan}</span></h2>
           <p className="section-subtitle">{tx.sub}</p>
         </Reveal>
 
-        <div className="grid md:grid-cols-3 gap-6">
-          {featuredProjects.map((project, i) => {
-            const { id, title, desc, stack, live, github, color, category, banner } = project;
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          {projects.map((project, i) => {
+            const { id, title, category, banner, color } = project;
             return (
               <Reveal key={id} delay={i * 100}>
-                <div className="card-darker group overflow-hidden flex flex-col h-full">
-                  <div className={`aspect-video border-b border-zinc-800 relative overflow-hidden ${!banner ? `bg-gradient-to-br ${color} flexCenter` : ''}`}>
-                    {banner ? (
-                      <img src={banner} alt={`${title} preview`} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                    ) : (
-                      <span className="text-4xl font-bold text-white/10 group-hover:text-white/20 transition-all duration-300" style={{ fontFamily: 'var(--font-heading)' }}>
-                        {title}
-                      </span>
-                    )}
+                <div className={`flex flex-col overflow-hidden rounded-2xl border border-zinc-800 hover:border-[#F59E0B]/50 transition-colors duration-300 ${!banner ? `bg-gradient-to-br ${color}` : ''}`}>
+                  <div className="relative overflow-hidden h-64">
+                    {banner
+                      ? <img src={banner} alt={`${title} preview`} className="w-full h-full object-cover" />
+                      : <span className="absolute inset-0 flex items-center justify-center text-4xl font-bold text-white/10">{title}</span>
+                    }
                     <span className="absolute top-3 right-3 label-xs text-brand border border-[#F59E0B]/30 px-2 py-1 rounded-full bg-[#18181B]/60">
                       {category}
                     </span>
                   </div>
-                  <div className="p-6 space-y-4 flex flex-col flex-1">
-                    <h3 className="heading-sm text-white group-hover:text-brand transition-colors duration-300">{title}</h3>
-                    <p className="body-sm text-zinc-400 flex-1">{desc}</p>
-                    <div className="flex flex-wrap gap-2">
-                      {stack.slice(0, 4).map((s) => (
-                        <span key={s} className="px-2 py-1 text-xs bg-zinc-800 text-zinc-400 rounded-md">{s}</span>
-                      ))}
-                    </div>
-                    <div className="flexBetween pt-2">
-                      <div className="flex gap-3">
-                        {live === null && github === null ? (
-                          <span className="flexStart gap-1.5 body-sm text-brand">
-                            <Figma className="w-4 h-4" /> Open Design
-                          </span>
-                        ) : (
-                          <>
-                            {live && (
-                              <a href={live} target="_blank" rel="noopener noreferrer" className="flexStart gap-1.5 body-sm text-zinc-400 hover:text-brand transition-colors duration-300">
-                                <ExternalLink className="w-4 h-4" /> Live
-                              </a>
-                            )}
-                            {github && (
-                              <a href={github} target="_blank" rel="noopener noreferrer" className="flexStart gap-1.5 body-sm text-zinc-400 hover:text-brand transition-colors duration-300">
-                                <Github className="w-4 h-4" /> GitHub
-                              </a>
-                            )}
-                          </>
-                        )}
-                      </div>
-                      <Link to={`/projects/${id}`} className="flexStart gap-1 body-sm text-brand hover:underline">
-                        Case Study <ArrowRight className="w-3.5 h-3.5" />
-                      </Link>
-                    </div>
+                  <div className="bg-zinc-900 p-4 flex flex-col gap-3">
+                    <p className="body-sm text-zinc-400 line-clamp-2">{project.desc}</p>
+                    <Link to={`/projects/${id}`} className="inline-flex items-center gap-1 text-xs font-semibold text-brand hover:underline underline-offset-2">
+                     View Project <ArrowRight className="w-3 h-3" />
+                    </Link>
                   </div>
                 </div>
               </Reveal>

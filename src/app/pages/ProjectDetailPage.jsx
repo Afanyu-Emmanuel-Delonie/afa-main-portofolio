@@ -95,18 +95,31 @@ export default function ProjectDetailPage({ id }) {
         </div>
 
         {/* Stack tags */}
-        <div className="flex flex-wrap gap-2 mb-16">
+        <div className="flex flex-wrap gap-2 mb-12">
           {stack.map((s) => (
             <span key={s} className="px-3 py-1 body-sm bg-zinc-800 text-zinc-300 rounded-md">{s}</span>
           ))}
         </div>
 
         {/* ── The Problem ── */}
-        <div className="mb-16">
+        <div className="mb-12">
           <p className="label-xs text-brand mb-3">The Problem</p>
           <div className="card-dark p-8 border-l-4 border-[#F59E0B]/60">
             <p className="body-lg text-zinc-300 leading-relaxed">{problem}</p>
           </div>
+        </div>
+
+        {/* ── Overview & Solution ── */}
+        <div className="grid sm:grid-cols-2 gap-6 mb-16">
+          {[
+            { label: 'Overview', body: overview },
+            { label: 'The Solution', body: solution },
+          ].map(({ label, body }) => (
+            <div key={label} className="card-dark p-6">
+              <h3 className="label-xs text-brand mb-3">{label}</h3>
+              <p className="body-sm text-zinc-300">{body}</p>
+            </div>
+          ))}
         </div>
 
         {/* ── Gallery ── */}
@@ -149,19 +162,6 @@ export default function ProjectDetailPage({ id }) {
             </div>
           </div>
         )}
-
-        {/* ── Overview & Solution ── */}
-        <div className="grid sm:grid-cols-2 gap-6">
-          {[
-            { label: 'Overview', body: overview },
-            { label: 'The Solution', body: solution },
-          ].map(({ label, body }) => (
-            <div key={label} className="card-dark p-6">
-              <h3 className="label-xs text-brand mb-3">{label}</h3>
-              <p className="body-sm text-zinc-300">{body}</p>
-            </div>
-          ))}
-        </div>
 
       </div>
 

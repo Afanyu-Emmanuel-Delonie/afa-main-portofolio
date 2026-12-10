@@ -76,9 +76,9 @@ export const t = {
       ],
     },
     projects: {
-      title: 'Featured',
-      titleSpan: 'Projects',
-      sub: "A selection of work I'm proud of",
+      title: 'Work that speaks',
+      titleSpan: 'for itself.',
+      sub: "A look at some of the products I've designed and built.",
       startProject: 'Start a Project',
       likeWhat: "Like what you see? Let's create something great together.",
     },
@@ -97,10 +97,10 @@ export const t = {
       titleSpan: 'Work',
       sub: 'A clear, collaborative process from idea to launch',
       steps: [
-        { step: '01', title: 'Discovery', desc: 'We start with a deep conversation about your goals, target audience, and vision. I ask the right questions to fully understand what you need before writing a single line of code.' },
-        { step: '02', title: 'Planning & Design', desc: 'I map out the architecture, user flows, and wireframes. You get a clear picture of what will be built, how it will look, and how long it will take. No surprises.' },
-        { step: '03', title: 'Development & Testing', desc: 'Clean, scalable code written with best practices, followed by rigorous testing across devices and edge cases. Regular check-ins keep you in the loop throughout.' },
-        { step: '04', title: 'Delivery & Support', desc: "Smooth handoff with full documentation. I don't disappear after launch — I'm available for support, updates, and future improvements." },
+        { step: '01', title: 'Discovery', desc: 'Deep dive into your goals, audience, and vision before writing a single line of code.' },
+        { step: '02', title: 'Planning & Design', desc: 'Architecture, user flows, and wireframes. A clear picture of what gets built and how.' },
+        { step: '03', title: 'Development', desc: 'Clean, scalable code with regular check-ins and rigorous testing across devices.' },
+        { step: '04', title: 'Delivery & Support', desc: 'Smooth handoff with full documentation. Available for support and future improvements.' },
       ],
     },
     cta: {
@@ -252,8 +252,8 @@ export const t = {
       ],
     },
     projects: {
-      title: 'Projets',
-      titleSpan: 'Selectionnes',
+      title: 'Un travail qui',
+      titleSpan: 'parle de lui-même.',
       sub: 'Une selection de travaux dont je suis fier',
       startProject: 'Demarrer un projet',
       likeWhat: 'Vous aimez ce que vous voyez ? Creons quelque chose ensemble.',
